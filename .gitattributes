@@ -1,0 +1,6 @@
+﻿# 文本统一按 LF 入库，Windows 结账也一样，避免 diff 噪声。
+* text=auto eol=lf
+
+# 官方用例与源码副本必须与题包逐字节相同，禁止任何换行转换。
+public/cases/** -text
+src/data/source.ts -text

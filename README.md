@@ -23,6 +23,8 @@
 
 其中 `h(c)` 是第 `c` 列的高度，即**最上面那个 `#` 的行号 + 1**——不是方块个数，中间有洞时列会「虚高」，这正是这道题最容易踩的坑。
 
+**在线演示：<https://0xaiio.github.io/tetris/>**（GitHub Pages，推送 `main` 自动更新）
+
 ## 快速开始
 
 ```bash
@@ -37,20 +39,36 @@ npm run build
 npm run preview
 ```
 
+## 部署
+
+仓库是 <https://github.com/0xaiio/tetris>，`main` 每次推送都会触发
+`.github/workflows/deploy.yml`：`npm ci` → `npm run build:pages` → 上传 `dist/` → 部署到
+GitHub Pages，产物地址 <https://0xaiio.github.io/tetris/>。
+
+页面部署在子路径 `/tetris/` 下，所以构建要带上 `--base`：
+
+```bash
+npm run build:pages   # vite build --base=/tetris/
+```
+
+`vite.config.ts` 默认 `base: "/"`，本地 `npm run dev` / `npm run preview` 不受影响；
+用例文件通过 `import.meta.env.BASE_URL` 拼接，部署后仍从 `/tetris/cases/...` 取。
+
 ## 脚本
 
-| 命令                              | 作用                               |
-| --------------------------------- | ---------------------------------- |
-| `npm run dev`                     | 本地开发服务器（Vite）             |
-| `npm run build`                   | 生产构建到 `dist/`                 |
-| `npm run preview`                 | 预览构建产物                       |
-| `npm run test`                    | 全部测试（引擎 + 官方数据 + 组件） |
-| `npm run test:watch`              | 监听模式                           |
-| `npm run test:official`           | 只跑 24 组官方数据                 |
-| `npm run typecheck`               | `tsc -b`                           |
-| `npm run lint`                    | oxlint                             |
-| `npm run format` / `format:check` | Prettier                           |
-| `npm run verify`                  | typecheck → lint → test → build    |
+| 命令                              | 作用                                      |
+| --------------------------------- | ----------------------------------------- |
+| `npm run dev`                     | 本地开发服务器（Vite）                    |
+| `npm run build`                   | 生产构建到 `dist/`（base `/`）            |
+| `npm run build:pages`             | 构建 GitHub Pages 版本（base `/tetris/`） |
+| `npm run preview`                 | 预览构建产物                              |
+| `npm run test`                    | 全部测试（引擎 + 官方数据 + 组件）        |
+| `npm run test:watch`              | 监听模式                                  |
+| `npm run test:official`           | 只跑 24 组官方数据                        |
+| `npm run typecheck`               | `tsc -b`                                  |
+| `npm run lint`                    | oxlint                                    |
+| `npm run format` / `format:check` | Prettier                                  |
+| `npm run verify`                  | typecheck → lint → test → build           |
 
 ## 怎么用
 
